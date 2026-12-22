@@ -1,0 +1,23 @@
+---
+name: Cleanup Past Images
+
+on:
+  schedule:
+    - cron: '0 0 * * 0' # Run every Sunday at midnight UTC
+  workflow_dispatch:
+
+jobs:
+  cleanup-past-images:
+    runs-on: ubuntu-latest
+
+    permissions:
+      packages: write
+
+    steps:
+      - name: Delete image versions older than 13 months
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: ${{ github.event.repository.name }}
+          package-type: container
+          # With a weekly build 13 months is ~56.5 weeks, so keep the 57 most recent versions.
+          min-versions-to-keep: 57

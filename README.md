@@ -27,6 +27,9 @@ A cron job is defined to run and update it once a week, with the latest Fedora r
 set as **YY.WW** where **YY** is the last two digits of the year and **WW** the week number it was build. So, **24.45**
 is the image build on the 45th week of 2024.
 
+A cleanup workflow runs weekly and removes image versions older than 13 months, so only versions from the last 13 months
+are available in the registry.
+
 ## Setup
 
 In order for the custom image to be loaded by default when I create a new toolbox, I need to override toolbox's default
