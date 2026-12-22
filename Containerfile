@@ -1,9 +1,9 @@
-FROM registry.fedoraproject.org/fedora:44
+FROM registry.fedoraproject.org/fedora:45
 
 # Set build-time arguments with default values
 ARG NAME=dev-toolbox
 ARG VENDOR="elromanos"
-ARG VERSION=44
+ARG VERSION=45
 
 # Set environment variables, falling back to ARGs for default values
 ENV NAME=${NAME} \
