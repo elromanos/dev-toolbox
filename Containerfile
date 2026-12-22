@@ -30,6 +30,7 @@ COPY files/dnf.conf /etc/dnf/dnf.conf
 #         bind-utils - for basic DNS troubleshooting
 #          diffutils - diff tools
 #             direnv - for managing dev environment variables
+#         host-spawn - for running host commands from inside the toolbox
 #            iputils - network monitoring tools
 #               make - for running make tasks
 #             man-db - access to man pages
@@ -43,6 +44,9 @@ COPY files/dnf.conf /etc/dnf/dnf.conf
 #               tmux - managing screen sessions
 #                 uv - managing Python projects
 #
-RUN dnf install -y bind-utils diffutils direnv iputils make man-db pass pass-otp pinentry \
-                   pre-commit pwgen rcm rsync tmux uv && \
+RUN dnf install -y bind-utils diffutils direnv host-spawn iputils make man-db pass pass-otp \
+                   pinentry pre-commit pwgen rcm rsync tmux uv && \
     dnf clean all
+
+# Run podman on the host from inside the toolbox
+RUN ln -fs /usr/bin/host-spawn /usr/local/bin/podman
