@@ -48,5 +48,10 @@ RUN dnf install -y bind-utils diffutils direnv host-spawn iputils make man-db pa
                    pinentry pre-commit pwgen rcm rsync tmux uv && \
     dnf clean all
 
+# Generate shell integration at build time
+RUN direnv hook bash > /etc/profile.d/direnv.sh && \
+    uv generate-shell-completion bash > /etc/profile.d/uv.sh && \
+    uvx --generate-shell-completion bash > /etc/profile.d/uvx.sh
+
 # Run podman on the host from inside the toolbox
 RUN ln -fs /usr/bin/host-spawn /usr/local/bin/podman
